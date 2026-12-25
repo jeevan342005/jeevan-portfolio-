@@ -120,9 +120,39 @@ export default function ProjectModal({ project, onClose }) {
                 </section>
               </div>
 
+              {project.dashboardModules?.length > 0 && (
+                <section className="modal-section-block">
+                  <h4 className="modal-box-label">DASHBOARD MODULES</h4>
+                  <div className="modal-modules-grid">
+                    {project.dashboardModules.map((mod) => (
+                      <div key={mod.code} className="modal-module-card">
+                        <div className="modal-module-head">
+                          <span className="modal-module-code">{mod.code}</span>
+                          <span className="modal-module-name">{mod.name}</span>
+                        </div>
+                        <p className="modal-module-purpose">{mod.purpose}</p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {project.technicalPillars?.length > 0 && (
+                <section className="modal-section-block">
+                  <div className="modal-pillars-stack">
+                    {project.technicalPillars.map((pillar) => (
+                      <div key={pillar.label} className="modal-detail-box">
+                        <h4 className="modal-box-label">{pillar.label}</h4>
+                        <p className="modal-box-text">{pillar.text}</p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+
               <section className="modal-section-block">
                 <h4 className="modal-box-label">KEY FEATURES</h4>
-                <ul className="modal-features-list">
+                <ul className={project.features.length > 6 ? 'modal-features-list modal-features-columns' : 'modal-features-list'}>
                   {project.features.map((feature) => (
                     <li key={feature}>{feature}</li>
                   ))}

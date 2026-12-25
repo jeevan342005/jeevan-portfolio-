@@ -15,9 +15,9 @@ export default function ProjectThumbnail({ type, variant = 'card' }) {
       <div className={className} aria-hidden="true">
         <div className="thumb-grid" />
         <div className="thumb-telemetry-row">
-          <span className="thumb-pill">pH 7.2</span>
-          <span className="thumb-pill thumb-pill-alert">ALERT 01</span>
-          <span className="thumb-pill">FLOW 94%</span>
+          <span className="thumb-pill">ESP32 NODE</span>
+          <span className="thumb-pill">DS18B20 °C</span>
+          <span className="thumb-pill thumb-pill-alert">SENSOR HEALTH</span>
         </div>
         <svg className="thumb-svg" viewBox="0 0 320 120" fill="none">
           <defs>
@@ -41,9 +41,15 @@ export default function ProjectThumbnail({ type, variant = 'card' }) {
             strokeWidth="1.4"
             strokeDasharray="4 4"
           />
+          <circle cx="98" cy="62" r="3" fill="rgba(255,255,255,0.75)" />
           <circle cx="194" cy="40" r="4.5" fill="#ff1f3d" />
           <circle cx="194" cy="40" r="10" stroke="#ff526b" strokeOpacity="0.45" />
+          <circle cx="286" cy="48" r="3" fill="#ff526b" />
         </svg>
+        <div className="thumb-telemetry-row thumb-telemetry-bottom">
+          <span className="thumb-pill">RAW ADC / V</span>
+          <span className="thumb-pill thumb-pill-alert">OFFLINE UCI ML</span>
+        </div>
       </div>
     );
   }

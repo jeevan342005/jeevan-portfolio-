@@ -4,25 +4,95 @@ export const projects = [
   {
     id: 'hydrosense',
     index: '01',
-    category: 'IOT & TELEMETRY',
+    category: 'AIoT & SMART MONITORING',
     visualType: 'hydrosense',
-    name: 'HydroSense',
+    name: 'HydroSense Sentinel',
     shortDescription:
-      'Smart Sewage Treatment Monitoring System with real-time water-quality monitoring and alert management.',
+      'AIoT wastewater monitoring platform combining ESP32 sensor telemetry, a real-time React dashboard, automated alerts, sensor-health assessment, analytics and offline ML benchmarking.',
     fullDescription:
-      'HydroSense is a full-stack smart sewage treatment monitoring platform built to track live water-quality telemetry across treatment stages, surface operational anomalies early, and streamline alert triage for plant operators.',
+      'HydroSense Sentinel is a full-stack AIoT-based wastewater monitoring and sensor health assessment platform combining an interactive 7-module operator dashboard, authenticated ESP32 DevKit V1 hardware telemetry, deterministic sensor-health assessment, historical analytics and offline machine-learning benchmarking.',
     problem:
-      'Conventional sewage treatment monitoring relies on delayed manual sampling and fragmented logs, making it difficult to detect sudden pH, turbidity, dissolved oxygen, or flow-rate deviations before compliance thresholds are breached.',
+      'Monitoring wastewater quality continuously is difficult with manual sampling, fragmented logs, unreliable or uncalibrated analog sensors, and delayed fault detection that masks true water-quality shifts behind hardware errors.',
     solution:
-      'Engineered a centralized React and Flask monitoring system backed by SQLite telemetry storage and interactive Recharts visualizations, enabling continuous metric tracking and automated threshold-based alert management.',
-    features: [
-      'Real-time water-quality telemetry visualization with interactive Recharts trends',
-      'Automated threshold monitoring with severity-tagged alert management',
-      'Historical treatment stage logs persisted in SQLite for compliance review',
-      'Clean operator dashboard built for rapid anomaly inspection',
+      'Built an end-to-end architecture: ESP32 sensor node → Authenticated HTTP/JSON telemetry (POST /api/hardware/ingest) → Flask backend → SQLite database → React monitoring dashboard. Historical UCI ML benchmarking runs on a separate offline analysis path, with simulated, replay and ESP32 hardware streams cleanly isolated.',
+    dashboardModules: [
+      {
+        code: '01',
+        name: 'Overview',
+        purpose: 'Wastewater observability summary, active source mode and system health status.',
+      },
+      {
+        code: '02',
+        name: 'Live Monitoring',
+        purpose: 'Real-time ESP32 and simulator channels showing raw ADC, GPIO voltage and validity.',
+      },
+      {
+        code: '03',
+        name: 'Analytics',
+        purpose: 'Interactive Recharts time-series trends across TDS, turbidity, MQ-135 and DS18B20.',
+      },
+      {
+        code: '04',
+        name: 'Alerts',
+        purpose: 'Severity-based water-quality alerts separated from deterministic sensor-health faults.',
+      },
+      {
+        code: '05',
+        name: 'Thresholds',
+        purpose: 'Configurable monitoring thresholds, calibration profiles and signal diagnostic rules.',
+      },
+      {
+        code: '06',
+        name: 'Reports',
+        purpose: 'Historical reading archive (Reports & Archive) with hardware and legacy CSV export.',
+      },
+      {
+        code: '07',
+        name: 'ML Benchmark',
+        purpose: 'Offline UCI wastewater evaluation comparing Huber regression and Isolation Forest.',
+      },
     ],
-    technologies: ['React', 'Flask', 'Python', 'SQLite', 'Recharts'],
-    githubUrl: '',
+    technicalPillars: [
+      {
+        label: 'HARDWARE & SENSOR INTEGRATION',
+        text: 'ESP32 DevKit V1 reads DS18B20 waterproof temperature (physically verified), Analog TDS Sensor V1.0, TS-300B turbidity and MQ-135 gas sensors via authenticated HTTP/JSON telemetry. Uncalibrated analog channels preserve raw 12-bit ADC counts and GPIO voltage without fabricating ppm or NTU; no physical pH or dissolved-oxygen sensors are installed, pump control is disabled, and simulated, replay and ESP32 hardware data stay strictly separated.',
+      },
+      {
+        label: 'SENSOR HEALTH & RELIABILITY',
+        text: 'Deterministic diagnostics detect invalid readings, ADC near-full-scale saturation, sensor flatlines, missing or disconnected probes, and MQ-135 warm-up state alongside calibration metadata. Fault and recovery events log to SQLite sensor_health_events and remain strictly separate from water-quality threshold alerts.',
+      },
+      {
+        label: 'OFFLINE ML & ANALYTICS',
+        text: 'Evaluates the historical 1990–1991 UCI Water Treatment Plant dataset offline using Huber regression benchmarking, Isolation Forest anomaly detection, model error comparison and historical trend charts—kept strictly separate from live ESP32 telemetry rather than running as a live predictive model.',
+      },
+    ],
+    features: [
+      'Interactive wastewater monitoring dashboard',
+      'ESP32 hardware telemetry ingestion',
+      'Simulated and hardware data separation',
+      'Historical sensor readings',
+      'Interactive analytics and trend charts',
+      'Severity-based alerts',
+      'Configurable monitoring thresholds',
+      'Sensor-health event tracking',
+      'Calibration management',
+      'CSV historical data export',
+      'Offline ML benchmarking',
+      'Device authentication and API integration',
+    ],
+    technologies: [
+      'React 19',
+      'Vite',
+      'Tailwind CSS',
+      'Recharts',
+      'Python',
+      'Flask',
+      'SQLite',
+      'ESP32',
+      'Arduino C++',
+      'Machine Learning / scikit-learn',
+    ],
+    githubUrl: 'https://github.com/jeevan342005/hydrosense-sentinel',
     liveUrl: 'https://hydrosense-sentinel.vercel.app/',
   },
   {
@@ -70,7 +140,7 @@ export const projects = [
       'High-throughput enterprise architecture aligned with IBM Z workloads',
     ],
     technologies: ['Python', 'Machine Learning', 'Graph Analytics', 'IBM Z'],
-    githubUrl: '',
+    githubUrl: 'https://github.com/surajsrinivas27/SafePay-Sentinel',
     liveUrl: '',
   },
   {

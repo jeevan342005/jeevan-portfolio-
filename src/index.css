@@ -304,8 +304,16 @@ button:focus-visible { outline: 2px solid var(--red-soft); outline-offset: 4px; 
 
 .modal-section-block { margin-bottom: 22px; }
 .modal-features-list { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.modal-features-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 20px; }
 .modal-features-list li { position: relative; padding-left: 18px; color: rgba(222, 222, 232, .84); font-size: 13px; line-height: 1.65; }
 .modal-features-list li::before { position: absolute; top: 9px; left: 0; width: 6px; height: 6px; border-radius: 50%; content: ''; background: var(--red); box-shadow: 0 0 10px rgba(255, 31, 61, .8); }
+.modal-modules-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.modal-module-card { padding: 13px 15px; border: 1px solid rgba(255, 255, 255, .09); border-radius: 12px; background: rgba(255, 255, 255, .028); }
+.modal-module-head { display: flex; align-items: center; gap: 9px; margin-bottom: 6px; }
+.modal-module-code { color: var(--red-soft); font-family: var(--display); font-size: 10px; font-weight: 700; letter-spacing: .14em; }
+.modal-module-name { color: #f4f4f8; font-family: var(--display); font-size: 13px; font-weight: 700; letter-spacing: -.01em; }
+.modal-module-purpose { margin: 0; color: rgba(206, 206, 216, .74); font-size: 12px; line-height: 1.55; }
+.modal-pillars-stack { display: grid; gap: 13px; }
 .tech-tag-modal { padding: 6px 12px; font-size: 11px; }
 
 .project-modal-actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .08); }
@@ -325,6 +333,8 @@ button:focus-visible { outline: 2px solid var(--red-soft); outline-offset: 4px; 
   .project-modal-header { padding: 16px 18px 12px; }
   .project-modal-scroll { padding: 18px; }
   .project-modal-grid { grid-template-columns: 1fr; }
+  .modal-modules-grid,
+  .modal-features-columns { grid-template-columns: 1fr; }
   .project-thumb-modal { height: 158px; }
   .modal-action-link { width: 100%; justify-content: center; }
 }
