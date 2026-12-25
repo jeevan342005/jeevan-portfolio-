@@ -264,7 +264,7 @@ export default function Hero() {
               <img
                 className="hero-portrait"
                 src="/images/hero-portrait-cutout.png"
-                alt="Portrait of Jeevan K R"
+                alt="Jeevan K R — AIML Engineer and Full-Stack Developer portrait"
                 fetchPriority="high"
                 decoding="async"
                 draggable="false"
