@@ -1,25 +1,24 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Code2, ExternalLink, Lock, X } from 'lucide-react';
+import { ArrowUpRight, Code2, ExternalLink, X } from 'lucide-react';
 import ProjectThumbnail from './ProjectThumbnail';
 
-function ModalLinkAction({ url, label, placeholderLabel, icon: Icon }) {
-  if (url) {
-    return (
-      <a className="button button-glass modal-action-link" href={url} target="_blank" rel="noopener noreferrer">
-        <Icon size={15} aria-hidden="true" />
-        <span>{label}</span>
-        <ArrowUpRight size={14} aria-hidden="true" />
-      </a>
-    );
-  }
+function ModalLinkAction({ url, label, icon: Icon }) {
+  if (!url) return null;
 
   return (
-    <span className="modal-action-placeholder" aria-disabled="true">
-      <Lock size={13} aria-hidden="true" />
-      <span>{placeholderLabel}</span>
-    </span>
+    <a
+      className="button button-glass modal-action-link"
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={(event) => event.stopPropagation()}
+    >
+      <Icon size={15} aria-hidden="true" />
+      <span>{label}</span>
+      <ArrowUpRight size={14} aria-hidden="true" />
+    </a>
   );
 }
 
@@ -66,7 +65,9 @@ export default function ProjectModal({ project, onClose }) {
           animate={{ opacity: 1 }}
           exit={reduceMotion ? { opacity: 0 } : { opacity: 0 }}
           transition={{ duration: 0.26, ease: 'easeOut' }}
-          onClick={onClose}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) onClose();
+          }}
         >
           <motion.div
             className="project-modal-panel"
@@ -142,16 +143,19 @@ export default function ProjectModal({ project, onClose }) {
               <footer className="project-modal-actions">
                 <ModalLinkAction
                   url={project.githubUrl}
-                  label="VIEW GITHUB"
-                  placeholderLabel="GITHUB REPOSITORY — LINK PENDING"
+                  label="GITHUB REPOSITORY"
                   icon={Code2}
                 />
                 <ModalLinkAction
                   url={project.liveUrl}
                   label="LIVE DEMO"
-                  placeholderLabel="LIVE DEPLOYMENT — LINK PENDING"
                   icon={ExternalLink}
                 />
+                {!project.githubUrl && !project.liveUrl && (
+                  <p className="modal-links-note">
+                    Repository and live deployment links are not yet published for this project.
+                  </p>
+                )}
               </footer>
             </div>
           </motion.div>

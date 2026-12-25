@@ -37,6 +37,11 @@ export default function ProjectCard({ project, index, onSelect }) {
     pointerY.set(0);
   };
 
+  const handleCardClick = () => {
+    if (window.getSelection()?.toString()) return;
+    onSelect(project);
+  };
+
   return (
     <motion.div
       className="project-card-slot"
@@ -51,6 +56,7 @@ export default function ProjectCard({ project, index, onSelect }) {
         style={reduceMotion ? undefined : { rotateX, rotateY }}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
+        onClick={handleCardClick}
       >
         <div className="project-card-spotlight" aria-hidden="true" />
         <div className="project-card-top">
@@ -77,7 +83,10 @@ export default function ProjectCard({ project, index, onSelect }) {
           <button
             type="button"
             className="project-card-cta"
-            onClick={() => onSelect(project)}
+            onClick={(event) => {
+              event.stopPropagation();
+              onSelect(project);
+            }}
             aria-label={`View details for ${project.name}`}
           >
             <span>VIEW DETAILS</span>

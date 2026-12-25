@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 
 const INTERACTIVE_SELECTOR =
@@ -78,9 +79,9 @@ export default function CustomCursor() {
     };
   }, [enabled, rawX, rawY]);
 
-  if (!enabled) return null;
+  if (!enabled || typeof document === 'undefined') return null;
 
-  return (
+  return createPortal(
     <>
       <motion.div
         ref={ringRef}
@@ -99,6 +100,7 @@ export default function CustomCursor() {
         data-hover="false"
         style={{ x: dotX, y: dotY }}
       />
-    </>
+    </>,
+    document.body,
   );
 }

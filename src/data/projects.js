@@ -23,7 +23,7 @@ export const projects = [
     ],
     technologies: ['React', 'Flask', 'Python', 'SQLite', 'Recharts'],
     githubUrl: '',
-    liveUrl: '',
+    liveUrl: 'https://hydrosense-sentinel.vercel.app/',
   },
   {
     id: 'agentshield',
@@ -118,7 +118,7 @@ export const projects = [
       'Responsive layout engineered across desktop, tablet, and mobile viewports',
     ],
     technologies: ['React', 'Vite', 'Tailwind CSS', 'Three.js', 'Framer Motion'],
-    githubUrl: '',
-    liveUrl: '',
+    githubUrl: 'https://github.com/jeevan342005/jeevan-portfolio-',
+    liveUrl: 'https://jeevan-portfolio-sage.vercel.app/',
   },
 ];
