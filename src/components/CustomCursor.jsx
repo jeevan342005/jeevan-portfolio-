@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 
-const INTERACTIVE_SELECTOR =
-  'a, button, [role="button"], input, textarea, select, .project-card, .tech-tile, .service-trigger';
+const CONTROL_SELECTOR =
+  'a, button, [role="button"], input, textarea, select, [data-cursor="cta"], .service-trigger, .tech-tile';
 
 /**
- * Desktop-only crimson glowing cursor dot and trailing translucent ring.
+ * Desktop-only crimson glowing cursor dot and trailing translucent ring
+ * with distinct hover modes for links/buttons, project cards, and draggable tracks.
  */
 export default function CustomCursor() {
   const reduceMotion = useReducedMotion();
@@ -50,9 +51,28 @@ export default function CustomCursor() {
       rawY.set(event.clientY);
       setVisible(true);
 
-      const hovering = Boolean(event.target?.closest?.(INTERACTIVE_SELECTOR));
-      if (ringRef.current) ringRef.current.dataset.hover = hovering ? 'true' : 'false';
-      if (dotRef.current) dotRef.current.dataset.hover = hovering ? 'true' : 'false';
+      const target = event.target;
+      let mode = 'default';
+      if (target?.closest?.(CONTROL_SELECTOR)) {
+        mode = 'link';
+      } else {
+        const card = target?.closest?.('.project-card');
+        if (card) {
+          mode = card.dataset.cursor === 'focus' ? 'focus' : 'card';
+        } else if (target?.closest?.('[data-cursor="drag"]')) {
+          mode = 'drag';
+        }
+      }
+
+      const hovering = mode !== 'default';
+      if (ringRef.current) {
+        ringRef.current.dataset.hover = hovering ? 'true' : 'false';
+        ringRef.current.dataset.mode = mode;
+      }
+      if (dotRef.current) {
+        dotRef.current.dataset.hover = hovering ? 'true' : 'false';
+        dotRef.current.dataset.mode = mode;
+      }
     };
 
     const handleDown = () => {
@@ -89,6 +109,7 @@ export default function CustomCursor() {
         aria-hidden="true"
         data-visible="false"
         data-hover="false"
+        data-mode="default"
         data-pressed="false"
         style={{ x: ringX, y: ringY }}
       />
@@ -98,6 +119,7 @@ export default function CustomCursor() {
         aria-hidden="true"
         data-visible="false"
         data-hover="false"
+        data-mode="default"
         style={{ x: dotX, y: dotY }}
       />
     </>,

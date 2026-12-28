@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import {
   motion,
   useMotionValue,
@@ -9,6 +9,7 @@ import {
 } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, MoveDownRight } from 'lucide-react';
 import { site } from '../data/site';
+import { CINEMATIC_EASE } from '../utils/motion';
 import Magnetic from './Magnetic';
 
 export default function Hero() {
@@ -88,6 +89,8 @@ export default function Hero() {
     pointerY.set(0);
   };
 
+  const titleWords = site.name.split(' ');
+
   return (
     <section
       id="home"
@@ -100,79 +103,109 @@ export default function Hero() {
       <div className="hero-copy">
         <motion.div
           className="eyebrow hero-eyebrow"
-          initial={{ opacity: 0, x: -18 }}
+          initial={reduceMotion ? false : { opacity: 0, x: -18 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.72, delay: 0.15 }}
+          transition={{ duration: 0.72, delay: 0.12, ease: CINEMATIC_EASE }}
         >
           <span className="eyebrow-dot" /> {site.eyebrow}
         </motion.div>
 
-        <motion.h1
-          className="hero-title metallic-text"
-          initial={{ opacity: 0, y: 36, filter: 'blur(12px)' }}
-          animate={{ opacity: 1, y: 0, filter: 'blur(0px)', transitionEnd: { filter: 'none' } }}
-          transition={{ duration: 1.05, delay: 0.27, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {site.name}
-          <span className="hero-title-period">.</span>
-        </motion.h1>
+        <h1 className="hero-title" aria-label={`${site.name}.`}>
+          {titleWords.map((word, index) => (
+            <Fragment key={`${word}-${index}`}>
+              <span className="hero-title-word-wrap">
+                <motion.span
+                  className="hero-title-word metallic-text"
+                  initial={reduceMotion ? false : { opacity: 0, y: 40, filter: 'blur(10px)' }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    filter: 'blur(0px)',
+                    transitionEnd: { filter: 'none' },
+                  }}
+                  transition={{
+                    duration: 0.92,
+                    delay: 0.22 + index * 0.09,
+                    ease: CINEMATIC_EASE,
+                  }}
+                >
+                  {word}
+                </motion.span>
+              </span>
+              {index < titleWords.length - 1 ? ' ' : ''}
+            </Fragment>
+          ))}
+          <motion.span
+            className="hero-title-period"
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.4 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.55, delay: 0.52, ease: CINEMATIC_EASE }}
+          >
+            .
+          </motion.span>
+        </h1>
 
         <motion.p
           className="hero-role"
-          initial={{ opacity: 0, y: 18 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.48 }}
+          transition={{ duration: 0.72, delay: 0.48, ease: CINEMATIC_EASE }}
         >
           <span /> {site.role}
         </motion.p>
 
         <motion.p
           className="hero-description"
-          initial={{ opacity: 0, y: 18 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.58 }}
+          transition={{ duration: 0.72, delay: 0.58, ease: CINEMATIC_EASE }}
         >
           {site.intro}
         </motion.p>
 
         <motion.div
           className="hero-actions"
-          initial={{ opacity: 0, y: 18 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.7 }}
+          transition={{ duration: 0.72, delay: 0.68, ease: CINEMATIC_EASE }}
         >
           <Magnetic>
-            <a className="button button-glass" href="#projects">
+            <a className="button button-glass" href="#projects" data-cursor="cta">
               EXPLORE MY WORK <ArrowUpRight size={15} />
             </a>
           </Magnetic>
           <Magnetic>
-            <a className="button button-ghost" href="#contact">
+            <a className="button button-ghost" href="#contact" data-cursor="cta">
               GET IN TOUCH <MoveDownRight size={15} />
             </a>
           </Magnetic>
         </motion.div>
 
-        <motion.div
+        <motion.a
+          href="#projects"
           className="hero-scroll-hint"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.25, duration: 0.8 }}
+          aria-label="Scroll to explore featured projects"
+          initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.05, duration: 0.8, ease: CINEMATIC_EASE }}
         >
-          <span className="scroll-line" />
+          <span className="hero-scroll-capsule" aria-hidden="true">
+            <span className="hero-scroll-dot" />
+          </span>
+          <span className="scroll-line" aria-hidden="true" />
           <span>SCROLL TO EXPLORE</span>
-          <ArrowDown size={13} />
-        </motion.div>
+          <ArrowDown size={13} aria-hidden="true" />
+        </motion.a>
       </div>
 
       <motion.div
         className="hero-visual"
         style={interactive3D ? { rotateX, rotateY } : undefined}
-        initial={{ opacity: 0, scale: 0.9, x: 28, filter: 'blur(12px)' }}
+        initial={reduceMotion ? false : { opacity: 0, scale: 0.92, x: 26, filter: 'blur(12px)' }}
         animate={{ opacity: 1, scale: 1, x: 0, filter: 'blur(0px)', transitionEnd: { filter: 'none' } }}
-        transition={{ duration: 1.2, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 1.15, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
       >
-        {/* Layer 3: Angular Transparent Glass Panels & Orbits */}
+        {/* Layer 3: Angular Transparent Glass Panels, Orbits & Crimson Energy Trails */}
         <motion.div
           className="hero-panels-layer"
           aria-hidden="true"
@@ -194,6 +227,8 @@ export default function Hero() {
           >
             <span className="visual-panel-reflection" />
           </motion.div>
+          <div className="hero-energy-trail hero-energy-trail-primary" />
+          <div className="hero-energy-trail hero-energy-trail-secondary" />
           <div className="visual-orbit orbit-one" />
           <div className="visual-orbit orbit-two" />
         </motion.div>
